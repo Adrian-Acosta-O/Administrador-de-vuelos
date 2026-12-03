@@ -1,0 +1,9 @@
+{
+  "name": "administrador-de-vuelos",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js"
+  }
+}
