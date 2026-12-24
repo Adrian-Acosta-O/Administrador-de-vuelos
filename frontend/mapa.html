@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Radar de vuelos | Administrador de vuelos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="radar-body">
+    <div class="radar-shell">
+      <header class="glass-panel radar-topbar">
+        <div class="radar-topbar-left">
+          <a href="/" class="btn btn-secondary back-link" aria-label="Volver al inicio">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+            <span>Inicio</span>
+          </a>
+          <div class="radar-heading">
+            <h1 id="radar-title" class="radar-title">Radar en vivo</h1>
+            <p id="radar-meta" class="radar-meta">Conectando con OpenSky Network...</p>
+          </div>
+        </div>
+
+        <div class="radar-topbar-right">
+          <form id="map-search-form" class="map-search-form" novalidate>
+            <input
+              id="map-flight-input"
+              type="text"
+              class="text-input map-search-input"
+              placeholder="Buscar vuelo (ej. AMX402)"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Buscar número de vuelo"
+            />
+            <button type="submit" id="btn-map-search" class="btn btn-primary btn-compact">
+              Buscar
+            </button>
+          </form>
+
+          <div class="layer-switch" role="group" aria-label="Vista del radar">
+            <button
+              type="button"
+              id="btn-mode-mexico"
+              class="layer-btn"
+              data-mode="mexico"
+            >
+              México
+            </button>
+            <button
+              type="button"
+              id="btn-mode-international"
+              class="layer-btn"
+              data-mode="international"
+            >
+              Mundial
+            </button>
+          </div>
+
+          <div class="layer-switch" role="group" aria-label="Estilo del mapa">
+            <button
+              type="button"
+              id="btn-layer-dark"
+              class="layer-btn is-active"
+              data-layer="dark"
+            >
+              Radar oscuro
+            </button>
+            <button
+              type="button"
+              id="btn-layer-osm"
+              class="layer-btn"
+              data-layer="osm"
+            >
+              Estándar
+            </button>
+          </div>
+
+          <button type="button" id="btn-refresh-radar" class="btn btn-secondary">
+            Actualizar
+          </button>
+        </div>
+      </header>
+
+      <main class="radar-stage">
+        <div
+          id="flight-map"
+          class="flight-map-full"
+          aria-label="Mapa de vuelos en tiempo real"
+        ></div>
+
+        <div
+          id="map-status-banner"
+          class="glass-panel map-status-overlay"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <span class="status-dot" aria-hidden="true"></span>
+          <p id="map-status-message" class="status-message"></p>
+        </div>
+
+        <aside
+          id="flight-details"
+          class="glass-panel flight-details-card"
+          aria-live="polite"
+          hidden
+        >
+          <div id="flight-matches" class="flight-matches" hidden></div>
+
+          <div class="details-header">
+            <div>
+              <span class="details-label">Datos del vuelo</span>
+              <h2 id="detail-callsign" class="details-title">-</h2>
+            </div>
+            <div class="details-actions">
+              <span id="detail-status" class="status-pill">En vuelo</span>
+              <button
+                type="button"
+                id="btn-close-details"
+                class="btn-icon-close"
+                aria-label="Cerrar panel de vuelo"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <dl class="details-grid">
+            <div class="detail-item">
+              <dt>Código ICAO24</dt>
+              <dd id="detail-icao">-</dd>
+            </div>
+            <div class="detail-item">
+              <dt>País de origen</dt>
+              <dd id="detail-country">-</dd>
+            </div>
+            <div class="detail-item">
+              <dt>Velocidad</dt>
+              <dd id="detail-velocity">-</dd>
+            </div>
+            <div class="detail-item">
+              <dt>Altitud</dt>
+              <dd id="detail-altitude">-</dd>
+            </div>
+            <div class="detail-item">
+              <dt>Rumbo</dt>
+              <dd id="detail-heading">-</dd>
+            </div>
+            <div class="detail-item">
+              <dt>Coordenadas</dt>
+              <dd id="detail-coords">-</dd>
+            </div>
+            <div class="detail-item">
+              <dt>Tasa vertical</dt>
+              <dd id="detail-vrate">-</dd>
+            </div>
+            <div class="detail-item">
+              <dt>Squawk</dt>
+              <dd id="detail-squawk">-</dd>
+            </div>
+            <div class="detail-item">
+              <dt>Última señal</dt>
+              <dd id="detail-contact">-</dd>
+            </div>
+          </dl>
+        </aside>
+      </main>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+    <script src="mapa.js"></script>
+  </body>
+</html>

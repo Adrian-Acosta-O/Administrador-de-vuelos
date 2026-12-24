@@ -17,6 +17,11 @@ app.use(express.json());
 // Rutas de la API del backend
 app.use('/api', apiRoutes);
 
+// Vista dedicada del mapa radar
+app.get('/mapa', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/mapa.html'));
+});
+
 // Apunta a la carpeta frontend que está al nivel de la raíz
 app.use(express.static(path.join(__dirname, '../frontend')));
 

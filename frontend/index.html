@@ -10,11 +10,6 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      crossorigin=""
-    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -43,7 +38,7 @@
         <section class="glass-panel search-panel" aria-labelledby="search-label">
           <form id="flight-search-form" class="search-form" novalidate>
             <label id="search-label" for="flight-number" class="field-label">
-              Número de vuelo o indicativo (Callsign / ICAO24)
+              Número de vuelo
             </label>
             <div class="search-row">
               <div class="input-wrapper">
@@ -182,101 +177,9 @@
             </span>
           </button>
         </section>
-
-        <div
-          id="status-banner"
-          class="glass-panel status-banner"
-          role="status"
-          aria-live="polite"
-          hidden
-        >
-          <span class="status-dot" aria-hidden="true"></span>
-          <p id="status-message" class="status-message"></p>
-        </div>
-
-        <section
-          id="radar-section"
-          class="glass-panel radar-panel"
-          aria-labelledby="radar-title"
-          hidden
-        >
-          <div class="radar-toolbar">
-            <div class="radar-heading">
-              <h2 id="radar-title" class="radar-title">Radar en vivo</h2>
-              <p id="radar-meta" class="radar-meta"></p>
-            </div>
-            <div class="radar-controls">
-              <div class="layer-switch" role="group" aria-label="Estilo del mapa">
-                <button
-                  type="button"
-                  id="btn-layer-dark"
-                  class="layer-btn is-active"
-                  data-layer="dark"
-                >
-                  Radar oscuro
-                </button>
-                <button
-                  type="button"
-                  id="btn-layer-osm"
-                  class="layer-btn"
-                  data-layer="osm"
-                >
-                  Estándar
-                </button>
-              </div>
-              <button type="button" id="btn-refresh-radar" class="btn btn-secondary">
-                Actualizar
-              </button>
-            </div>
-          </div>
-
-          <div id="flight-matches" class="flight-matches" hidden></div>
-
-          <div id="flight-map" class="flight-map" aria-label="Mapa de vuelos en tiempo real"></div>
-
-          <div id="flight-details" class="flight-details" hidden>
-            <div class="details-header">
-              <div>
-                <span class="details-label">Vuelo seleccionado</span>
-                <h3 id="detail-callsign" class="details-title">-</h3>
-              </div>
-              <span id="detail-status" class="status-pill">En vuelo</span>
-            </div>
-            <dl class="details-grid">
-              <div class="detail-item">
-                <dt>Código ICAO24</dt>
-                <dd id="detail-icao">-</dd>
-              </div>
-              <div class="detail-item">
-                <dt>País de origen</dt>
-                <dd id="detail-country">-</dd>
-              </div>
-              <div class="detail-item">
-                <dt>Velocidad</dt>
-                <dd id="detail-velocity">-</dd>
-              </div>
-              <div class="detail-item">
-                <dt>Altitud</dt>
-                <dd id="detail-altitude">-</dd>
-              </div>
-              <div class="detail-item">
-                <dt>Rumbo</dt>
-                <dd id="detail-heading">-</dd>
-              </div>
-              <div class="detail-item">
-                <dt>Coordenadas</dt>
-                <dd id="detail-coords">-</dd>
-              </div>
-            </dl>
-          </div>
-        </section>
       </section>
     </main>
 
-    <script
-      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-      crossorigin=""
-    ></script>
     <script src="app.js"></script>
   </body>
 </html>
