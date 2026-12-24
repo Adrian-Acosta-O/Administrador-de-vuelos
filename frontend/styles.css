@@ -63,9 +63,9 @@ body {
 
 .flight-hub {
   width: 100%;
-  max-width: 720px;
+  max-width: 840px;
   display: grid;
-  gap: 28px;
+  gap: 24px;
 }
 
 /* Encabezado */
@@ -186,7 +186,7 @@ body {
   color: var(--text-primary);
 }
 
-/* Botón principal */
+/* Botones */
 .btn {
   height: 46px;
   padding: 0 20px;
@@ -204,21 +204,42 @@ body {
   white-space: nowrap;
 }
 
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent-border);
   color: var(--accent-text);
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background: var(--accent-hover);
 }
 
-.btn-primary:active {
+.btn-primary:active:not(:disabled) {
   transform: translateY(1px);
 }
 
+.btn-secondary {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}
+
 .btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.layer-btn:focus-visible,
+.match-chip:focus-visible,
 .action-card:focus-visible {
   outline: 2px solid var(--text-primary);
   outline-offset: 2px;
@@ -270,6 +291,11 @@ body {
   transform: translateY(-1px);
 }
 
+.action-card.is-active {
+  border-color: var(--accent-border);
+  background: rgba(74, 107, 130, 0.18);
+}
+
 .action-card:active {
   transform: translateY(0);
 }
@@ -314,13 +340,18 @@ body {
   transform: translateX(2px);
 }
 
-/* Banner de estado (placeholder hasta conectar el backend) */
+/* Banner de estado */
 .status-banner {
   padding: 14px 18px;
   display: flex;
   align-items: center;
   gap: 12px;
   border-radius: var(--radius-control);
+}
+
+.status-banner.is-error {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .status-dot {
@@ -332,11 +363,245 @@ body {
   flex-shrink: 0;
 }
 
+.status-banner.is-loading .status-dot {
+  animation: pulseDot 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
 .status-message {
   margin: 0;
   font-size: 0.875rem;
   font-weight: 400;
   color: var(--text-secondary);
+}
+
+/* Panel del Radar y Mapa Leaflet */
+.radar-panel {
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.radar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.radar-heading {
+  display: grid;
+  gap: 2px;
+}
+
+.radar-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.radar-meta {
+  margin: 0;
+  font-size: 0.825rem;
+  color: var(--text-muted);
+}
+
+.radar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.layer-switch {
+  display: inline-flex;
+  padding: 3px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-control);
+}
+
+.layer-btn {
+  height: 30px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.layer-btn.is-active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.flight-matches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.match-chip {
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.match-chip:hover,
+.match-chip.is-active {
+  background: rgba(74, 107, 130, 0.35);
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+}
+
+.flight-map {
+  width: 100%;
+  height: 440px;
+  border-radius: var(--radius-control);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0d0f12;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Marcadores de avión en Leaflet */
+.plane-marker {
+  background: transparent;
+  border: none;
+}
+
+.plane-icon-wrap {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: #8cb8d6;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+  transition: transform 150ms ease, color 150ms ease;
+}
+
+.plane-icon-wrap.is-ground {
+  color: #9fa5b0;
+  opacity: 0.75;
+}
+
+.plane-icon-wrap.is-selected {
+  color: #ffffff;
+  transform: scale(1.25);
+  filter: drop-shadow(0 0 8px rgba(122, 160, 186, 0.95));
+}
+
+/* Popups de Leaflet en estilo oscuro */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #1b1e24;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.popup-callsign {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.popup-meta {
+  color: var(--text-secondary);
+}
+
+/* Panel de telemetría del vuelo */
+.flight-details {
+  padding: 16px 18px;
+  border-radius: var(--radius-control);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  gap: 14px;
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.details-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.details-title {
+  margin: 2px 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.status-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(74, 107, 130, 0.3);
+  border: 1px solid var(--accent-border);
+  color: var(--text-primary);
+}
+
+.details-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.detail-item dt {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.detail-item dd {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 /* Iconos lineales */
@@ -351,19 +616,28 @@ body {
     padding: 32px 16px;
   }
 
-  .search-panel {
-    padding: 20px;
+  .search-panel,
+  .radar-panel {
+    padding: 18px;
   }
 
   .search-row {
     grid-template-columns: 1fr;
   }
 
-  .btn {
+  .btn-primary {
     width: 100%;
   }
 
   .explore-grid {
     grid-template-columns: 1fr;
+  }
+
+  .flight-map {
+    height: 360px;
+  }
+
+  .details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
